@@ -1,22 +1,27 @@
-// Массив для хранения корзины
 let cart = [];
 
-// Функция для обновления отображения корзины
+const saveCartToLocalStorage = () => {
+    localStorage.setItem('cart', JSON.stringify(cart));
+};
+
+const loadCartFromLocalStorage = () => {
+    const savedCart = localStorage.getItem('cart');
+    if (savedCart) {
+        cart = JSON.parse(savedCart);
+        updateCart();
+    }
+};
+
 const updateCart = () => {
     const cartList = document.getElementById('cartList');
     const cartTotalElem = document.getElementById('cartTotal');
-    
-    // Очищаем список корзины
     cartList.innerHTML = '';
-    
-    // Если корзина пуста
     if (cart.length === 0) {
         cartList.innerHTML = '<li>Корзина пуста</li>';
         cartTotalElem.textContent = 'Итого: 0 руб.';
+        saveCartToLocalStorage();
         return;
     }
-    
-    // Перебираем товары и добавляем их в список
     let total = 0;
     cart.forEach((item, index) => {
         total += item.price;
@@ -28,13 +33,11 @@ const updateCart = () => {
         `;
         cartList.appendChild(li);
     });
-    
-    // Обновляем итоговую сумму
     cartTotalElem.textContent = `Итого: ${total} руб.`;
-    
-    // Навешиваем обработчики на кнопки удаления (стрелочная функция внутри)
+    saveCartToLocalStorage();
+
     document.querySelectorAll('.remove-item').forEach(btn => {
-        btn.addEventListener('click', (e) => {
+        btn.addEventListener('click', () => {
             const idx = Number(btn.dataset.index);
             cart.splice(idx, 1);
             updateCart();
@@ -42,14 +45,12 @@ const updateCart = () => {
     });
 };
 
-// Функция добавления товара в корзину
 const addToCart = (product) => {
     cart.push(product);
     updateCart();
     alert(`Товар "${product.name}" добавлен в корзину`);
 };
 
-// Функция очистки корзины
 const clearCart = () => {
     if (cart.length === 0) {
         alert('Корзина уже пуста');
@@ -60,7 +61,6 @@ const clearCart = () => {
     alert('Корзина очищена');
 };
 
-// Функция оплаты
 const checkout = () => {
     if (cart.length === 0) {
         alert('Корзина пуста. Добавьте товары для оплаты.');
@@ -71,63 +71,45 @@ const checkout = () => {
     }
 };
 
-// Функция фильтрации товаров
 const filterProducts = () => {
     const filterName = document.getElementById('filterName').value.toLowerCase();
     const filterCategory = document.getElementById('filterCategory').value;
     const products = document.querySelectorAll('.product-card');
-    
     products.forEach(product => {
         const name = product.dataset.name.toLowerCase();
         const category = product.dataset.category;
-        let nameMatch = name.includes(filterName);
-        let categoryMatch = (filterCategory === 'all') || (category === filterCategory);
-        
-        if (nameMatch && categoryMatch) {
-            product.style.display = 'block';
-        } else {
-            product.style.display = 'none';
-        }
+        const nameMatch = name.includes(filterName);
+        const categoryMatch = (filterCategory === 'all') || (category === filterCategory);
+        product.style.display = (nameMatch && categoryMatch) ? 'block' : 'none';
     });
 };
 
-// Сброс фильтра
 const resetFilter = () => {
     document.getElementById('filterName').value = '';
     document.getElementById('filterCategory').value = 'all';
     filterProducts();
 };
 
-// Инициализация страницы после загрузки DOM
 document.addEventListener('DOMContentLoaded', () => {
-    // Находим все кнопки "Добавить в корзину"
-    const addButtons = document.querySelectorAll('.add-to-cart');
-    addButtons.forEach(btn => {
-        btn.addEventListener('click', (e) => {
+    loadCartFromLocalStorage();
+
+    document.querySelectorAll('.add-to-cart').forEach(btn => {
+        btn.addEventListener('click', () => {
             const card = btn.closest('.product-card');
-            const name = card.dataset.name;
-            const price = Number(card.dataset.price);
-            addToCart({ name, price });
+            addToCart({ name: card.dataset.name, price: Number(card.dataset.price) });
         });
     });
-    
-    // Кнопка оплаты
+
     const checkoutBtn = document.getElementById('checkoutBtn');
-    checkoutBtn.addEventListener('click', checkout);
-    
-    // Кнопка очистки корзины
+    if (checkoutBtn) checkoutBtn.addEventListener('click', checkout);
+
     const clearCartBtn = document.getElementById('clearCartBtn');
-    clearCartBtn.addEventListener('click', clearCart);
-    
-    // Фильтры
+    if (clearCartBtn) clearCartBtn.addEventListener('click', clearCart);
+
     const filterNameInput = document.getElementById('filterName');
     const filterCategorySelect = document.getElementById('filterCategory');
     const resetFilterBtn = document.getElementById('resetFilter');
-    
-    filterNameInput.addEventListener('input', filterProducts);
-    filterCategorySelect.addEventListener('change', filterProducts);
-    resetFilterBtn.addEventListener('click', resetFilter);
-    
-    // Начальное обновление корзины
-    updateCart();
+    if (filterNameInput) filterNameInput.addEventListener('input', filterProducts);
+    if (filterCategorySelect) filterCategorySelect.addEventListener('change', filterProducts);
+    if (resetFilterBtn) resetFilterBtn.addEventListener('click', resetFilter);
 });
