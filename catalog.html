@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Каталог интересного и заманчивого</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Меню (шапка) -->
+    <ul class="menu">
+        <li><a href="index.html">Главная</a></li>
+        <li><a href="catalog.html">Каталог мультфильмов</a></li>
+    </ul>
+    <hr>
+
+    <!-- Заголовок каталога -->
+    <h1>Каталог мультфильмов</h1>
+
+
+    <!-- Блок фильтрации -->
+    <div class="filter-block">
+        <input type="text" id="filterName" placeholder="Фильтр по названию...">
+        <select id="filterCategory">
+            <option value="all">Все категории</option>
+            <option value="anime">Аниме</option>
+            <option value="short">Короткометражный</option>
+            <option value="classic">Классика</option>
+        </select>
+        <button id="resetFilter">Сбросить фильтр</button>
+    </div>
+
+
+    <!-- Контейнер для карточек товаров -->
+    <div id="catalogContainer">
+
+
+    <!-- Карточка 1: Cад изящных слов -->
+        <div class="product-card" data-name="Сад изящных слов" data-price="500" data-category="anime">
+            <img src="images/garden.jpg" alt='Постер мультфильма "Сад изящных слов"' width="200">
+            <h3>Сад изящных слов</h3>
+            <p class="price">Цена: 500 руб.</p>
+            <a href="item.html#The_Garden_Of_Words" class="details-link">Подробнее</a>
+            <button class="add-to-cart">Добавить в корзину</button>
+        </div>
+
+    <!-- Карточка 2: День рождения Пишто -->
+        <div class="product-card" data-name="День рождения Пишто" data-price="300" data-category="short">
+            <img src="images/birthday.jpg" alt='Постер мультфильма "День рождения Пишто"' width="200">
+            <h3>День рождения Пишто</h3>
+            <p class="price">Цена: 300 руб.</p>
+            <a href="item.html#Pishto's_Birthday" class="details-link">Подробнее</a>
+            <button class="add-to-cart">Добавить в корзину</button>
+        </div>
+
+    <!-- Карточка 3: Медвежуть -->
+        <div class="product-card" data-name="Медвежуть" data-price="400" data-category="classic">
+            <img src="images/medvezhut.jpg" alt='Постер мультфильма "Медвежуть"' width="200">
+            <h3>Медвежуть</h3>
+            <p class="price">Цена: 400 руб.</p>
+            <a href="item.html#Medvezhut" class="details-link">Подробнее</a>
+            <button class="add-to-cart">Добавить в корзину</button>
+        </div>
+    </div>
+
+
+    <hr>
+    <!-- Блок корзины -->
+    <div class="cart-block">
+    <h2>Корзина</h2>
+    <ul id="cartList"></ul>
+    <div id="cartTotal">Итого: 0 руб.</div>
+    <button id="checkoutBtn">Оплатить</button>
+    <button id="clearCartBtn">Очистить корзину</button>
+    </div>
+
+
+    <hr>
+
+    <!-- Подвал -->
+    <p>
+        &copy; 2026 Мультовфильм. Все права защищены.
+    </p>
+    <script src="script.js"></script>
+</body>
+</html>
